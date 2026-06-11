@@ -1,0 +1,27 @@
+<div
+  class="search-box d-flex align-items-center border rounded-pill px-2 m-0"
+  style="background-color: #2a2a2a; max-width: 400px; width: 100%"
+>
+  <i
+    class="fa-brands fa-sistrix text-secondary"
+    style="font-size: 24px !important"
+  ></i>
+  <form role="search" method="get" action="/search" class="w-100 ms-2">
+    <input
+      class="form-control rounded-pill border-0 ps-1 pe-0"
+      style="
+        background-color: #2a2a2a !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: white;
+        width: 100% !important;
+      "
+      type="search"
+      placeholder="Search for a song"
+      aria-label="Search"
+      name="search"
+      value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+      required
+    />
+  </form>
+</div>

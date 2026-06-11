@@ -1,0 +1,63 @@
+<%- layout("/layout/boilerplate") %>
+<body>
+  <div class="outermostDiv">
+    <div>
+      <h3 class="text-center mb-3">Add Song</h3>
+      <form
+        method="post"
+        action="/song/new"
+        class="needs-validation d-flex flex-column gap-2"
+        novalidate
+        enctype="multipart/form-data"
+      >
+        <!-- song title input -->
+        <input
+          type="text"
+          class="form-control"
+          name="title"
+          placeholder="Song Title"
+          required
+        />
+
+        <!-- artist names inputs -->
+        <input
+          type="text"
+          class="form-control"
+          name="artist01"
+          placeholder="1st artist name"
+          required
+        />
+        <input
+          type="text"
+          class="form-control"
+          name="artist02"
+          placeholder="2nd artist name (optional)"
+        />
+
+        <!-- genre selection -->
+        <select class="form-select" name="genre" required>
+          <option value="" disabled selected>Select Genre</option>
+          <option value="sad">Sad</option>
+          <option value="chill">Chill</option>
+          <option value="romantic">Romantic</option>
+          <option value="rap">Rap</option>
+          <option value="gym">Gym</option>
+          <option value="focus">Focus</option>
+          <option value="relax">Relax</option>
+        </select>
+
+        <!-- audio file input -->
+        <input
+          type="file"
+          accept=".aac,audio/aac,.mp3,audio/mpeg,.wav,audio/wav,.m4a,audio/mp4,.flac,audio/flac,.ogg,audio/ogg,.webm,audio/webm,audio/*,.mpeg,video/mpeg,.mpg,video/*"
+          class="form-control"
+          name="audioFile"
+          required
+        />
+
+        <!-- submit button -->
+        <button type="submit" class="btn btn-secondary w-100">Upload</button>
+      </form>
+    </div>
+  </div>
+</body>

@@ -1,0 +1,89 @@
+<% layout("/layout/boilerplate") %>
+
+<body>
+  <div
+    class="px-2 pb-5 mb-2 rounded rounded-3 min-vh-100"
+    style="background-color: #2a2a2a;"
+  >
+    <!-- categories -->
+    <div style="background-color: #2a2a2a">
+      <div class="genre-options d-flex flex-row flex-nowrap p-2 gap-2">
+        <% const selected = (typeof currentGenre === 'string' ?
+        currentGenre.toLowerCase() : 'all'); %>
+        <a
+          href="/song"
+          class="btn <%= selected === 'all' ? 'btn-secondary' : 'btn-outline-secondary' %>"
+          >All</a
+        >
+        <a
+          href="/song?genre=sad"
+          class="btn <%= selected === 'sad' ? 'btn-secondary' : 'btn-outline-secondary' %>"
+          >Sad</a
+        >
+        <a
+          href="/song?genre=chill"
+          class="btn <%= selected === 'chill' ? 'btn-secondary' : 'btn-outline-secondary' %>"
+          >Chill</a
+        >
+        <a
+          href="/song?genre=romantic"
+          class="btn <%= selected === 'romantic' ? 'btn-secondary' : 'btn-outline-secondary' %>"
+          >Romantic</a
+        >
+        <a
+          href="/song?genre=focus"
+          class="btn <%= selected === 'focus' ? 'btn-secondary' : 'btn-outline-secondary' %>"
+          >Focus</a
+        >
+        <a
+          href="/song?genre=gym"
+          class="btn <%= selected === 'gym' ? 'btn-secondary' : 'btn-outline-secondary' %>"
+          >Gym</a
+        >
+        <a
+          href="/song?genre=relax"
+          class="btn <%= selected === 'relax' ? 'btn-secondary' : 'btn-outline-secondary' %>"
+          >Relax</a
+        >
+        <a
+          href="/song?genre=rap"
+          class="btn <%= selected === 'rap' ? 'btn-secondary' : 'btn-outline-secondary' %>"
+          >Rap</a
+        >
+      </div>
+    </div>
+    <!-- songs -->
+    <div>
+      <h5 class="my-2">Recommended for today</h5>
+      <div class="d-flex flex-wrap justify-content-center gap-4 mt-3">
+        <% if(songs.length !== 0 ) {%> <% for (let song of songs) { %>
+        <a href="/song/<%= song._id %>" class="text-decoration-none">
+          <div class="card" style="width: 200px">
+            <img
+              src="/assets/musicPic.jpg"
+              class="card-img-top card-img rounded-2"
+              style="width: 100%; object-fit: cover"
+              alt="song_image"
+            />
+            <div class="py-1 px-2">
+              <p class="m-0 text-black fw-semibold">
+                <%= capitalize((song.title || '').split(/\s+/).slice(0,
+                4).join(' ')) %>
+              </p>
+              <p class="m-0 text-secondary"><%= song.artists.join(", ") %></p>
+            </div>
+          </div>
+        </a>
+        <% } %> <% } else { %>
+        <div class="outermostDiv">
+          <span class="border border-secondary rounded-2 px-3 py-1">
+            <% if (!currentGenre || currentGenre === 'all') { %> No songs
+            available yet! <% } else { %> No songs available in this category
+            yet. <% } %>
+          </span>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</body>

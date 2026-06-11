@@ -1,0 +1,58 @@
+<%- layout("/layout/boilerplate") %>
+<body>
+  <div class="outermostDiv">
+    <div>
+      <h3 class="text-center mb-3">Edit song details</h3>
+      <form
+        method="post"
+        action="/song/<%= song._id %>/edit"
+        class="needs-validation d-flex flex-column gap-2"
+        style="width: 280px;"
+        novalidate
+      >
+        <!-- song title input -->
+        <input
+          type="text"
+          class="form-control"
+          name="title"
+          value="<%= song.title || '' %>"
+          placeholder="Song Title"
+          required
+        />
+
+        <!-- artist names inputs -->
+        <input
+          type="text"
+          class="form-control"
+          name="artist01"
+          placeholder="1st artist name"
+          value="<%= (song.artists && song.artists[0]) || '' %>"
+          required
+        />
+        <input
+          type="text"
+          class="form-control"
+          name="artist02"
+          placeholder="2nd artist name (optional)"
+          value="<%= (song.artists && song.artists[1]) || '' %>"
+        />
+
+        <!-- genre selection -->
+        <select class="form-select" name="genre" required>
+          <option value="" disabled <%= !rawGenre ? 'selected' : '' %>>Select Genre</option>
+          <option value="sad" <%= rawGenre === 'sad' ? 'selected' : '' %>>Sad</option>
+          <option value="chill" <%= rawGenre === 'chill' ? 'selected' : '' %>>Chill</option>
+          <option value="romantic" <%= rawGenre === 'romantic' ? 'selected' : '' %>>Romantic</option>
+          <option value="rap" <%= rawGenre === 'rap' ? 'selected' : '' %>>Rap</option>
+          <option value="pop" <%= rawGenre === 'pop' ? 'selected' : '' %>>Pop</option>
+          <option value="gym" <%= rawGenre === 'gym' ? 'selected' : '' %>>Gym</option>
+          <option value="focus" <%= rawGenre === 'focus' ? 'selected' : '' %>>Focus</option>
+          <option value="relax" <%= rawGenre === 'relax' ? 'selected' : '' %>>Relax</option>
+        </select>
+
+        <!-- submit button -->
+        <button type="submit" class="btn btn-secondary w-100">Update</button>
+      </form>
+    </div>
+  </div>
+</body>

@@ -1,0 +1,44 @@
+<% layout("/layout/boilerplate") %>
+<div
+  class="p-3 mb-2 rounded rounded-3 h-100"
+  style="background-color: #2a2a2a"
+>
+  <!-- results for songs -->
+  <div>
+    <% if (!songs || songs.length === 0) { %>
+    <!-- no songs found  -->
+    <div class="d-flex alaign-items-center justify-content-center">
+      <p
+        class="text-secondary p-2 border border-danger rounded-3 text-center"
+        style="max-width: 500px"
+      >
+        No song found for query "<%= searchQuery || '' %>".
+      </p>
+    </div>
+    <% } else { %>
+    <!-- if songs found -->
+    <h4 class="mb-4">Search results for '<%= searchQuery || '' %>'</h4>
+    <div class="d-flex gap-3 mt-3 flex-wrap justify-content-start">
+      <% (songs || []).forEach((song) => { %>
+      <a
+        href="/song/<%= song._id %>?list=search&query=<%= encodeURIComponent(searchQuery || '') %>"
+        class="text-decoration-none text-black"
+      >
+        <div style="width: 170px">
+          <img
+            src="/assets/musicPic.jpg"
+            class="rounded-2"
+            style="width: 100%; object-fit: cover"
+            alt="song_image"
+          />
+
+          <p class="px-1 mt-1" style="line-height: 1.2; font-size: 14px">
+            <%= song.title %>
+          </p>
+        </div>
+      </a>
+      <% })%>
+    </div>
+    <% } %>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<% layout("/layout/boilerplate") %>
+
+<div class="min-vh-100 mb-2 rounded rounded-3 p-3" style="background-color: #2a2a2a">
+  <h2>My playlist</h2>
+  <% if (playlist && playlist.length > 0) { %>
+  <div class="list-group mt-4">
+    <% playlist.forEach(function(song){ %>
+    <a
+      href="/song/<%= song._id %>"
+      style="
+        background: linear-gradient(
+          to right,
+          rgb(212, 167, 167),
+          rgb(253, 208, 208)
+        );
+      "
+      class="border-secondary list-group-item list-group-item-action mb-2"
+    >
+      <div class="d-flex gap-2 align-items-center">
+        <img
+          src="/assets/musicPic.jpg"
+          height="60px"
+          width="60px"
+          class="rounded-2"
+        />
+        <div>
+          <strong><%= capitalize(song.title) %></strong>
+          <div class="text-muted small"><%= song.artists.join(", ") %></div>
+        </div>
+      </div>
+    </a>
+    <% }) %>
+  </div>
+  <% } else { %>
+  <p class="mt-3 text-secondary">Your playlist is empty.</p>
+  <% } %>
+</div>

@@ -1,0 +1,67 @@
+<nav
+  class="navbar navbar-expand-md bg-body-tertiary p-0"
+  style="background-color: #121212 !important"
+>
+  <!-- Navigation Links -->
+  <div
+    class="w-full rounded d-flex flex-column gap-4 ms-3 me-1 pt-4 mt-4 align-items-center"
+    style="background-color: #2a2a2a; min-height: 500px; width: 72px"
+  >
+    <!-- playlist -->
+    <% if (currentUser) { %>
+    <a
+      class="text-decoration-none text-center text-secondary"
+      href="/user/<%= currentUser._id %>/playlist"
+    >
+      <i
+        class="fa-regular fa-folder-open"
+        style="font-size: 24px"
+        title="Playlist"
+      ></i>
+    </a>
+    <% } else { %>
+    <a
+      class="text-decoration-none text-center text-secondary"
+      href="#"
+      onclick="alert('Please log in to continue'); return false;"
+    >
+      <i
+        class="fa-regular fa-folder-open"
+        style="font-size: 24px"
+        title="Playlist"
+      ></i>
+    </a>
+    <% } %>
+
+    <!-- upload song -->
+    <a class="text-decoration-none text-center text-secondary" href="/song/new">
+      <i
+        class="fa-regular fa-plus text-white rounded-circle p-1"
+        style="font-size: 28px; background-color: rgb(90, 88, 88)"
+        title="upload a song"
+      ></i>
+    </a>
+
+    <!-- delete account -->
+    <% if(currentUser){%>
+    <form
+      action="/user/<%= currentUser && currentUser._id %>/delete?__method=DELETE"
+      class="nav-link d-inline"
+      method="post"
+      onsubmit="return confirm('Are you sure you want to delete your account?')"
+    >
+      <button
+        type="submit"
+        style="border: none !important"
+        class="bg-transparent text-danger"
+      >
+        <i
+          class="fa-solid fa-trash-can"
+          style="font-size: 24px"
+          title="Delete account"
+        ></i>
+      </button>
+    </form>
+    <%} %>
+  </div>
+</nav>

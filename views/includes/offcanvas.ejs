@@ -1,0 +1,100 @@
+<div
+  class="offcanvas offcanvas-end"
+  tabindex="-1"
+  id="mobileMenu"
+  aria-labelledby="mobileMenuLabel"
+>
+  <!-- offcanvas header -->
+  <div
+    class="d-flex align-items-center p-3 justify-content-between flex-row-reverse"
+    style="background-color: #121212; color: #fff"
+  >
+    <!-- close button -->
+    <button
+      type="button"
+      class="btn-close btn-close-white"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+
+    <!-- logo -->
+    <a class="navbar-brand d-flex align-items-center" href="/"
+      ><img
+        src="/assets/favicon.ico"
+        alt="logo"
+        style="width: 30px; height: 30px"
+      />
+      <span class="fw-bold fs-4 ms-2"> Naetify</span></a
+    >
+  </div>
+
+  <!-- offcanvas body -->
+  <div class="offcanvas-body">
+    <div class="list-group bg-transparent">
+      <div
+        class="d-flex flex-column gap-2 p-3"
+        style="width: 220px; color: #fff"
+      >
+        <!-- logout -->
+        <% if (currentUser) { %>
+        <a class="nav-link d-inline" href="/logout"
+          ><div class="d-flex gap-3 align-content-center">
+            <i
+              class="fa-solid fa-up-right-from-square"
+              style="font-size: 19px"
+            ></i
+            ><span class="fw-semibold">Log out</span>
+          </div></a
+        >
+
+        <!-- delete account -->
+        <form
+          action="/user/<%= currentUser._id %>/delete?__method=DELETE"
+          class="nav-link d-inline"
+          method="post"
+          onsubmit="return confirm('Are you sure you want to delete your account?')"
+        >
+          <button
+            type="submit"
+            style="border: none !important ; color: rgb(161, 27, 27)"
+            class="d-flex p-0 bg-transparent gap-3 align-content-center"
+          >
+            <i class="fa-solid fa-trash-can" style="font-size: 19px"></i
+            ><span class="fw-semibold">Delete account</span>
+          </button>
+        </form>
+
+        <!-- login/signup -->
+        <%}%> <% if (!currentUser) { %>
+        <a class="nav-link d-inline" href="/login"
+          ><div class="d-flex gap-3 align-content-center">
+            <i class="fa-solid fa-right-to-bracket" style="font-size: 19px"></i
+            ><span class="fw-semibold">Log in</span>
+          </div></a
+        >
+        <a class="nav-link d-inline" href="/signup"
+          ><div class="d-flex gap-3 align-content-center">
+            <i class="fa-solid fa-user-plus" style="font-size: 19px"></i
+            ><span class="fw-semibold">Sign up</span>
+          </div></a
+        >
+        <% } %>
+        <hr />
+
+        <!-- about us, terms and privacy -->
+        <div class="d-flex flex-column gap-1">
+          <a class="nav-link d-inline" href="/about">
+            <span class="text-secondary fs-6">About us</span>
+          </a>
+          <a class="nav-link d-inline" href="/terms">
+            <span class="text-secondary fs-6">Terms & conditions</span>
+          </a>
+          <a class="nav-link d-inline" href="/privacy">
+            <span class="text-secondary fs-6">Policy & privacy</span>
+          </a>
+          <span class="text-secondary fs-6">&copy; 2026 NaeVerse</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

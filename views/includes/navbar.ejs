@@ -1,0 +1,59 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-body-tertiary fixed-top p-0">
+  <div class="container-fluid p-2" style="background-color: #121212">
+    <div class="d-flex align-items-center flex-nowrap">
+      <!-- Logo -->
+      <a
+        class="navbar-brand brand-logo d-flex align-items-center"
+        href="/"
+      >
+        <img
+          src="/assets/favicon.ico"
+          alt="logo"
+          class="mx-3"
+          style="width: 40px; height: 40px"
+        />
+      </a>
+
+      <!-- home icon -->
+      <a
+        class="navbar-brand home-icon p-2 rounded-circle"
+        href="/"
+        style="background-color: #2a2a2a !important"
+      >
+        <i
+          class="fa-regular fa-home text-secondary"
+          style="font-size: 24px"
+          title="Home"
+        ></i>
+      </a>
+
+      <!-- search -->
+    <%- include("../includes/searchBar") %>
+    </div>
+
+    <div class="d-flex align-items-center">
+      <div class="auth-links d-flex gap-3 me-2">
+        <% if(currentUser){ %>
+        <a class="nav-link text-danger fw-semibold" href="/logout">Log out</a>
+        <% } else { %>
+        <a class="nav-link text-white fw-semibold" href="/signup">Signup</a>
+        <a class="nav-link text-white fw-semibold" href="/login">Login</a>
+        <% } %>
+      </div>
+
+      <!-- toggle button for offcanvas -->
+      <button
+        class="navbar-toggler p-0"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#mobileMenu"
+        aria-controls="mobileMenu"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<!-- Offcanvas mobile menu (slides in from right, 75% width on small screens) -->
+<%- include("../includes/offcanvas") %>

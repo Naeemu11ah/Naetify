@@ -1,0 +1,220 @@
+<% layout("/layout/boilerplate") %>
+<!-- javascript for displaying song details (year and duration) -->
+<% const artists = song.artists ? capitalize(song.artists.join(", ")) : "";
+const year = song.createdAt ? new Date(song.createdAt).getFullYear() : ""; let
+duration = ""; const durSource = song.duration || song.length || (song.audio &&
+(song.audio.duration || song.audio.length)); if (typeof durSource === "number")
+{ const totalSeconds = Math.floor(durSource); const m = Math.floor(totalSeconds
+/ 60); const s = totalSeconds % 60; duration = m + ":" + (s < 10 ? "0" + s : s);
+} else if (typeof durSource === "string" && durSource.trim()) { duration =
+durSource; } %>
+
+<div style="background-color: #2a2a2a" class="mb-2 rounded rounded-3 pb-5">
+  <div
+    class="d-flex flex-wrap align-items-end gap-3 p-3 mb-4 rounded-3"
+    style="
+      background: linear-gradient(
+        to right,
+        rgb(166, 86, 86),
+        rgb(198, 147, 147)
+      );
+    "
+  >
+    <img
+      src="/assets/musicPic.jpg"
+      alt="Song Image"
+      class="img-fluid rounded-2"
+      style="width: 230px; height: 230px; object-fit: cover"
+    />
+    <div>
+      <h1 class="mb-1"><%= capitalize(song.title) %></h1>
+      <!-- artist, year, and duration -->
+      <p class="text-secondary mb-2 fw-semibold">
+        <%= artists %><% if (year) { %> | <%= year %><% } %> <% if (duration) {
+        %> | <span id="song-duration"><%= duration %></span>
+        <% } else { %>
+        <span id="duration-sep" style="display: none"> | </span
+        ><span id="song-duration"></span>
+        <% } %>
+      </p>
+    </div>
+  </div>
+
+  <!-- save to playlist, edit and delete song buttons -->
+  <div class="d-flex flex-wrap justify-content-end gap-2 px-3 mb-3">
+    <% if (currentUser) { %>
+    <button
+      title="Add to Playlist"
+      class="btn btn-outline-secondary"
+      id="add-to-playlist-btn"
+      data-song-id="<%= song._id %>"
+    >
+      <i
+        id="bookmark-icon"
+        class="<%= isSaved ? 'fa-solid fa-bookmark text-warning' : 'fa-regular fa-bookmark' %>"
+      ></i>
+    </button>
+    <% } else { %>
+    <button
+      title="Add to Playlist"
+      class="btn btn-outline-secondary"
+      onclick="alert('Please log in to continue'); return false;"
+    >
+      <i class="fa-regular fa-bookmark"></i>
+    </button>
+    <% } %> <% if (currentUser && String(currentUser._id || currentUser.id) ===
+    String((song.user && (song.user._id || song.user)) || "")) { %>
+    <a
+      href="/song/<%= song._id %>/edit"
+      title="Edit song details"
+      class="btn btn-outline-secondary"
+    >
+      <i class="fa-solid fa-pen"></i>
+    </a>
+    <form
+      action="/song/<%= song._id %>?__method=DELETE"
+      method="POST"
+      style="display: inline-block"
+      onsubmit="return confirm('Are you sure you want to delete this song? Click OK to proceed.')"
+    >
+      <button title="Delete song" class="btn btn-outline-danger" type="submit">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </form>
+    <% } %>
+  </div>
+  <audio id="song-audio" controls class="w-100 px-3">
+    <source
+      src="<%= (song.audio && (song.audio.url || song.audio.filename)) || '' %>"
+    />
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    (function () {
+      const audio = document.getElementById("song-audio");
+      const durSpan = document.getElementById("song-duration");
+      const sep = document.getElementById("duration-sep");
+      if (!audio || !durSpan) return;
+      function formatTime(t) {
+        if (!isFinite(t) || t <= 0) return "";
+        const m = Math.floor(t / 60);
+        const s = Math.floor(t % 60)
+          .toString()
+          .padStart(2, "0");
+        return m + ":" + s;
+      }
+      function setDuration() {
+        const d = audio.duration;
+        const txt = formatTime(d);
+        if (txt) {
+          durSpan.textContent = txt;
+          if (sep) sep.style.display = "";
+        }
+      }
+      // If metadata already loaded
+      if (
+        !isNaN(audio.duration) &&
+        isFinite(audio.duration) &&
+        audio.duration > 0
+      ) {
+        setDuration();
+      } else {
+        audio.addEventListener("loadedmetadata", setDuration);
+        audio.addEventListener("durationchange", setDuration);
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      const btn = document.getElementById("add-to-playlist-btn");
+      if (!btn) return;
+      const icon = document.getElementById("bookmark-icon");
+      const songId = btn.dataset.songId;
+
+      function showFlash(type, msg) {
+        try {
+          const container = document.querySelector(".m-3") || document.body;
+          const div = document.createElement("div");
+          div.className =
+            "alert alert-" +
+            (type === "success" ? "success" : "danger") +
+            " alert-dismissible fade show flash-alert";
+          div.setAttribute("role", "alert");
+          const p = document.createElement("p");
+          p.textContent = msg;
+          const closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "btn-close";
+          closeBtn.setAttribute("data-bs-dismiss", "alert");
+          closeBtn.setAttribute("aria-label", "Close");
+          div.appendChild(p);
+          div.appendChild(closeBtn);
+          container.insertBefore(div, container.firstChild);
+          // auto remove after a short delay
+          setTimeout(() => {
+            try {
+              div.classList.remove("show");
+            } catch (e) {}
+            setTimeout(() => {
+              try {
+                div.remove();
+              } catch (e) {}
+            }, 150);
+          }, 3800);
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      let inFlight = false;
+      btn.addEventListener("click", async function (e) {
+        e.preventDefault();
+        if (inFlight) return;
+        inFlight = true;
+        btn.disabled = true;
+        try {
+          const resp = await fetch(`/song/${songId}/playlist`, {
+            method: "POST",
+            headers: {
+              Accept: "application/json",
+              "Content-Type": "application/json",
+            },
+            credentials: "same-origin",
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            showFlash(
+              "danger",
+              data && data.error ? data.error : "Unable to update playlist.",
+            );
+            return;
+          }
+          const action = data.action;
+          const msg =
+            data.message ||
+            (action === "added"
+              ? "Song added to your playlist."
+              : "Song removed from your playlist.");
+          if (action === "added") {
+            if (icon) {
+              icon.classList.remove("fa-regular");
+              icon.classList.add("fa-solid", "text-warning");
+            }
+          } else {
+            if (icon) {
+              icon.classList.remove("fa-solid", "text-warning");
+              icon.classList.add("fa-regular");
+            }
+          }
+          showFlash("success", msg);
+        } catch (err) {
+          showFlash("danger", "Network error. Try again.");
+        } finally {
+          inFlight = false;
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</div>
