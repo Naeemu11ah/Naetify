@@ -56,7 +56,7 @@ http://localhost:3000/
 
 This project is developed by **Naeemullah**, A MERN stack web developer at University of Swat.
 
-## Links
+## Live links
 
-- [GitHub repository](https://github.com/Naeemu11ah/codeAlpha_Naetify.git)
-- [Watch Video]()
+- [GitHub repository](https://github.com/Naeemu11ah/Naetify.git)
+- [Watch Video](https://www.linkedin.com/posts/naeemullah-%7E-081059352_webdevelopment-fullstackdevelopment-nodejs-ugcPost-7471197206251819009-_R7m/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFftsiEB4tZusIFGExXzwDNsmOyFmnG3S1s)

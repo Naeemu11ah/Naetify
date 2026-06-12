@@ -6,7 +6,6 @@ const mongoose = require("mongoose");
 const PORT = process.env.PORT || 3000;
 const express = require("express");
 const app = express();
-// const http = require("http");
 const path = require("path");
 const ejsMate = require("ejs-mate");
 const session = require("express-session");
